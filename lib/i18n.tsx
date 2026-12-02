@@ -552,9 +552,17 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("site-language");
+    const cookieLanguage = document.cookie
+      .split("; ")
+      .find((cookie) => cookie.startsWith("lang="))
+      ?.slice("lang=".length);
+    const saved =
+      cookieLanguage === "cy" || cookieLanguage === "en"
+        ? cookieLanguage
+        : window.localStorage.getItem("site-language");
     if (saved === "cy" || saved === "en") {
       setLanguageState(saved);
+      window.localStorage.setItem("site-language", saved);
       document.documentElement.lang = saved;
     }
   }, []);
@@ -562,6 +570,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = (next: Language) => {
     setLanguageState(next);
     window.localStorage.setItem("site-language", next);
+    document.cookie = `lang=${next}; Path=/; Max-Age=${60 * 60 * 24 * 30}; SameSite=Lax`;
     document.documentElement.lang = next;
   };
 
