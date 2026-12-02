@@ -15,7 +15,7 @@ export default function LanguageSelector() {
       <span className="hidden sm:inline">{t("Language")}</span>
       <select
         value={language}
-        onChange={(event) => handleChange(event.target.value as "en" | "cy")}
+        onChange={(event) => handleChange(event.target.value as "en" | "cy" | "fr")}
         className="rounded border border-border bg-background px-1.5 py-1 text-foreground outline-none"
         aria-label="Language"
       >
