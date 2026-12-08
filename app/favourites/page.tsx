@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { authFetch, UserButton, useSupabaseAuth } from "@/lib/supabase-auth";
-import { getGameImage, type Game } from "@/lib/games";
+import { getGameImage, normalizeCoverImageUrl, type Game } from "@/lib/games";
 import { ArrowLeft, Gamepad2, Heart, Search, Trash2 } from "lucide-react";
 import { t } from "@/lib/i18n";
 
@@ -112,7 +112,7 @@ export default function FavouritesPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {favouriteGames.map((game) => {
-              const coverImage = images[game.id] || game.image || getGameImage(game.id);
+              const coverImage = normalizeCoverImageUrl(images[game.id] || game.image || getGameImage(game.id));
               return (
                 <div key={game.id} className="rounded-lg border border-border bg-card overflow-hidden hover:bg-muted/50 transition">
                   <a href={`/game/${game.id}`}><div className="aspect-video bg-muted">{coverImage ? <img src={coverImage} alt={game.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Gamepad2 className="h-10 w-10 text-muted-foreground" /></div>}</div></a>

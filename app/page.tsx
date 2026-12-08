@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Maximize2, Minimize2, X, Gamepad2, Search, Star, Monitor, Smartphone, ArrowUp, Heart, Sparkles, ArrowRight, LogIn, } from "lucide-react"
-import { games as fallbackGames, getGameImage, type Game } from "@/lib/games"
+import { games as fallbackGames, getGameImage, normalizeCoverImageUrl, type Game } from "@/lib/games"
 import { t } from "@/lib/i18n"
 import { normalizeGameUrl } from "@/lib/game-url"
 
@@ -188,7 +188,7 @@ function GamePortal() { // Changed to a standard inner function component
   }, [])
 
   const renderGameCard = (game: PortalGame) => {
-    const coverImage = blobImages[game.id] || game.image || getGameImage(game.id)
+    const coverImage = normalizeCoverImageUrl(blobImages[game.id] || game.image || getGameImage(game.id))
     const isDesktopOnlyOnMobile = isMobileDevice && game.desktop_only
     
     return (

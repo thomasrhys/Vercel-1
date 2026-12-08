@@ -1,5 +1,6 @@
 // app/api/game-images/route.ts
 import { listCoverImages } from "@/lib/r2-client";
+import { normalizeCoverImageUrl } from "@/lib/games";
 
 export async function GET() {
   try {
@@ -12,7 +13,8 @@ export async function GET() {
 
       const filename = obj.Key.replace("covers/", "");
       const gameId = filename.split("_")[0];
-      images[gameId] = `${process.env.CLOUDFLARE_BUCKET_URL}/${obj.Key}`;
+      const imageUrl = `${process.env.CLOUDFLARE_BUCKET_URL}/${obj.Key}`;
+      images[gameId] = normalizeCoverImageUrl(imageUrl) ?? imageUrl;
     }
 
     return Response.json(images);

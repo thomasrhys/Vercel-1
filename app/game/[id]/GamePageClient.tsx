@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertTriangle, ArrowLeft, Check, Copy, Gamepad2, Heart, Maximize2, Minimize2, Monitor, Play, RefreshCcw, Share2, Smartphone, X } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { normalizeGameUrl } from "@/lib/game-url";
+import { getGameImage, normalizeCoverImageUrl, type Game } from "@/lib/games";
 
 type PortalGame = Game & {
   image?: string | null;
@@ -222,7 +223,7 @@ export default function GamePageClient({ id }: { id: string }) {
       .slice(0, 4);
   }, [games, game]);
 
-  const coverImage = game ? blobImages[game.id] || game.image || getGameImage(game.id) : "";
+  const coverImage = game ? normalizeCoverImageUrl(blobImages[game.id] || game.image || getGameImage(game.id)) : "";
   const isDesktopOnlyOnMobile = !!game?.desktop_only && isMobileDevice;
   const isFavourite = game ? favouriteIds.includes(game.id) : false;
 
@@ -378,7 +379,7 @@ export default function GamePageClient({ id }: { id: string }) {
             <h2 className="text-xl font-bold text-foreground mb-3">Related Games</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {relatedGames.map((relatedGame) => {
-                const relatedCover = blobImages[relatedGame.id] || relatedGame.image || getGameImage(relatedGame.id);
+                const relatedCover = normalizeCoverImageUrl(blobImages[relatedGame.id] || relatedGame.image || getGameImage(relatedGame.id));
                 return (
                   <a key={relatedGame.id} href={`/game/${relatedGame.id}`} className="rounded-lg border border-border bg-card overflow-hidden hover:bg-muted/50 transition">
                     <div className="aspect-video bg-muted">

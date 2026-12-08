@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSupabaseAuth } from "@/lib/supabase-auth";
 import { Gamepad2, Shuffle } from "lucide-react";
-import { getGameImage, type Game } from "@/lib/games";
+import { getGameImage, normalizeCoverImageUrl, type Game } from "@/lib/games";
 import { t } from "@/lib/i18n";
 
 type PortalGame = Game & {
@@ -248,7 +248,7 @@ export default function V13Enhancer() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {recentGames.map(({ game, play_count }) => {
-              const coverImage = blobImages[game.id] || game.image || getGameImage(game.id);
+              const coverImage = normalizeCoverImageUrl(blobImages[game.id] || game.image || getGameImage(game.id));
               return (
                 <a key={game.id} href={`/game/${game.id}`} className="rounded-lg border border-border bg-card overflow-hidden hover:bg-muted/50 transition">
                   <div className="aspect-video bg-muted">

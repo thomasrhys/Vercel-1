@@ -11,6 +11,15 @@ export interface Game {
   image?: string
 }
 
+export function normalizeCoverImageUrl(imageUrl: string | null | undefined): string | undefined {
+  if (!imageUrl) return undefined
+
+  return imageUrl.replace(
+    /^(https?:\/\/)storage\.fnfaw\.es(?=\/|$)/i,
+    "$1storage.fnfaw.me"
+  )
+}
+
 // Helper to get image for a game
 export function getGameImage(gameId: string): string | undefined {
   return imageMapping[gameId as keyof typeof imageMapping];
