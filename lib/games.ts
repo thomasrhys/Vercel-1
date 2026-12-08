@@ -20,11 +20,6 @@ export function normalizeCoverImageUrl(imageUrl: string | null | undefined): str
   )
 }
 
-// Helper to get image for a game
-export function getGameImage(gameId: string): string | undefined {
-  return imageMapping[gameId as keyof typeof imageMapping];
-}
-
 export const games: Game[] = [
   {"id":"1","title":"1","url":"https://slope.fnfaw.es/1/","image":"https://storage.fnfaw.me/covers/1_1792264943737_1.jpg",},
   {"id":"10minutestilldawn","title":"10 Minutes Till Dawn","url":"https://html.fnfaw.es/offline/10minutestilldawn.html","image":"https://storage.fnfaw.me/covers/10minutestilldawn_1792133767378_10-minutes-till-dawn.jpg",},
@@ -350,3 +345,9 @@ export const games: Game[] = [
   {"id":"wrestlebros","title":"Wrestle Bros","url":"https://html.fnfaw.es/offline/wrestlebros.html","image":"https://storage.fnfaw.es/covers/wrestlebros_1792514813381_wrestlebros.png",},
   {"id":"zombierush","title":"Zombie Rush","url":"https://html.fnfaw.es/offline/zombierush.html","image":"https://storage.fnfaw.es/covers/zombierush_1792514813600_zombierush.webp",}
 ]
+
+const catalogImagesById = new Map(games.map(({ id, image }) => [id, image] as const))
+
+export function getGameImage(gameId: string): string | undefined {
+  return imageMapping[gameId as keyof typeof imageMapping] ?? catalogImagesById.get(gameId)
+}
