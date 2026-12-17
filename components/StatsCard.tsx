@@ -5,6 +5,7 @@ import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { BarChart3, Download, Share2, Loader2 } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { normalizeCoverImageUrl } from "@/lib/games";
 
 type StatsCardProps = {
   userId: string;
@@ -372,7 +373,7 @@ export default function StatsCard({
         const thumbY = gy + (cardH - thumbSize) / 2;
 
         if (game.image) {
-          const gameImg = await loadImage(game.image);
+          const gameImg = await loadImage(normalizeCoverImageUrl(game.image) ?? game.image);
           if (gameImg) {
             ctx.save();
             roundRect(ctx, thumbX, thumbY, thumbSize, thumbSize, 12);

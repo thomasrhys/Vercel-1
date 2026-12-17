@@ -15,19 +15,19 @@ export function normalizeCoverImageUrl(imageUrl: string | null | undefined): str
   if (!imageUrl) return undefined
 
   return imageUrl.replace(
-    /^(https?:\/\/)storage\.fnfaw\.es(?=\/|$)/i,
-    "$1storage.fnfaw.me"
+    /^(https?:\/\/)storage\.fnfaw\.me(?=\/|$)/i,
+    "$1storage.fnfaw.es"
   )
 }
 
-export const games: Game[] = [
-  {"id":"1","title":"1","url":"https://slope.fnfaw.es/1/","image":"https://storage.fnfaw.me/covers/1_1792264943737_1.jpg",},
-  {"id":"10minutestilldawn","title":"10 Minutes Till Dawn","url":"https://html.fnfaw.es/offline/10minutestilldawn.html","image":"https://storage.fnfaw.me/covers/10minutestilldawn_1792133767378_10-minutes-till-dawn.jpg",},
-  {"id":"12minibattles","title":"12 MiniBattles","url":"https://html.fnfaw.es/offline/12minibattles.html","image":"https://storage.fnfaw.me/covers/12minibattles_1792264944121_12minibattles.jpg",},
-  {"id":"1on1soccer","title":"1 on 1 Soccer","url":"https://html.fnfaw.es/offline/1on1soccer.html","image":"https://storage.fnfaw.me/covers/1on1soccer_1792264944292_1on1soccer.jpg",},
-  {"id":"1v1-lol","title":"1v1.LOL","url":"https://html.fnfaw.es/offline/1v1.lol.html","image":"https://storage.fnfaw.me/covers/1v1-lol_1792264944848_1v1-lol.png",},
-  {"id":"2048","title":"2048","url":"https://slope.fnfaw.es/2048/","image":"https://storage.fnfaw.me/covers/2048_1792264945696_2048.jpg",},
-  {"id":"2048cupcakes","title":"2048 Cupcakes","url":"https://html.fnfaw.es/offline/2048cupcakes.html","image":"https://storage.fnfaw.me/covers/2048cupcakes_1792264946013_2048cupcakes.png",},
+const gameCatalog: Game[] = [
+  {"id":"1","title":"1","url":"https://slope.fnfaw.es/1/","image":"https://storage.fnfaw.es/covers/1_1792264943737_1.jpg",},
+  {"id":"10minutestilldawn","title":"10 Minutes Till Dawn","url":"https://html.fnfaw.es/offline/10minutestilldawn.html","image":"https://storage.fnfaw.es/covers/10minutestilldawn_1792133767378_10-minutes-till-dawn.jpg",},
+  {"id":"12minibattles","title":"12 MiniBattles","url":"https://html.fnfaw.es/offline/12minibattles.html","image":"https://storage.fnfaw.es/covers/12minibattles_1792264944121_12minibattles.jpg",},
+  {"id":"1on1soccer","title":"1 on 1 Soccer","url":"https://html.fnfaw.es/offline/1on1soccer.html","image":"https://storage.fnfaw.es/covers/1on1soccer_1792264944292_1on1soccer.jpg",},
+  {"id":"1v1-lol","title":"1v1.LOL","url":"https://html.fnfaw.es/offline/1v1.lol.html","image":"https://storage.fnfaw.es/covers/1v1-lol_1792264944848_1v1-lol.png",},
+  {"id":"2048","title":"2048","url":"https://slope.fnfaw.es/2048/","image":"https://storage.fnfaw.es/covers/2048_1792264945696_2048.jpg",},
+  {"id":"2048cupcakes","title":"2048 Cupcakes","url":"https://html.fnfaw.es/offline/2048cupcakes.html","image":"https://storage.fnfaw.es/covers/2048cupcakes_1792264946013_2048cupcakes.png",},
   {"id":"3dflightsimulator","title":"3D Flight Simulator","url":"https://html.fnfaw.es/offline/3Dflightsimulator.html","image":"https://storage.fnfaw.es/covers/3dflightsimulator__1795803961613__3d-flight-simulator.jpg",},
   {"id":"8ballclassic","title":"8 Ball Classic","url":"https://html.fnfaw.es/offline/8ballclassic.html","image":"https://storage.fnfaw.es/covers/8ballclassic_1792264946953_8ballclassic.webp",},
   {"id":"99-balls-evo","title":"99 Balls Evo","url":"https://slope.fnfaw.es/99balls/","image":"https://storage.fnfaw.es/covers/99-balls-evo_1792264947273_99-balls-evo.webp",},
@@ -346,8 +346,14 @@ export const games: Game[] = [
   {"id":"zombierush","title":"Zombie Rush","url":"https://html.fnfaw.es/offline/zombierush.html","image":"https://storage.fnfaw.es/covers/zombierush_1792514813600_zombierush.webp",}
 ]
 
+export const games: Game[] = gameCatalog.map((game) => ({
+  ...game,
+  image: normalizeCoverImageUrl(game.image),
+}))
+
 const catalogImagesById = new Map(games.map(({ id, image }) => [id, image] as const))
 
 export function getGameImage(gameId: string): string | undefined {
-  return imageMapping[gameId as keyof typeof imageMapping] ?? catalogImagesById.get(gameId)
+  const image = imageMapping[gameId as keyof typeof imageMapping] ?? catalogImagesById.get(gameId)
+  return normalizeCoverImageUrl(image)
 }
