@@ -3,7 +3,6 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import GamePageClient from "./GamePageClient";
-import { normalizeCoverImageUrl } from "@/lib/games";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://requests.fnfaw.es";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -57,8 +56,7 @@ export async function generateMetadata({
   const title = `${gameTitle} | Game Portal`;
   const description = game?.description?.trim() || `Play ${gameTitle} online for free on Game Portal.`;
   const url = `${siteUrl}/game/${id}`;
-  const coverImage = normalizeCoverImageUrl(game?.image);
-  const images = coverImage ? [{ url: coverImage, alt: gameTitle }] : undefined;
+  const images = game?.image ? [{ url: game.image, alt: gameTitle }] : undefined;
 
   return {
     title,
@@ -78,7 +76,7 @@ export async function generateMetadata({
       card: images ? "summary_large_image" : "summary",
       title,
       description,
-      images: coverImage ? [coverImage] : undefined,
+      images: game?.image ? [game.image] : undefined,
     },
   };
 }
