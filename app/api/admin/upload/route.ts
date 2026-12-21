@@ -4,11 +4,7 @@
 
 import { requireSupabaseAdmin } from "@/lib/supabase-server-auth";
 import { createClient } from "@supabase/supabase-js";
-import {
-  deleteCoverImage,
-  listCoverImages,
-  uploadCoverImage,
-} from "@/lib/r2-client";
+import { deleteCoverImage, listCoverImages, uploadCoverImage, } from "@/lib/r2-client";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
