@@ -27,4 +27,4 @@ To get started with this project, follow the steps below:
 - Modern JavaScript Support
 
 ## License
-This project is licensed under the MIT License.
+This project is licensed under a custom License.
