@@ -206,7 +206,7 @@ function GamePortal() { // Changed to a standard inner function component
     )
   }
 
-  if (settings.maintenance_mode) {
+  if (settings.maintenance_mode && !isAdmin) {
     return <div className="min-h-screen bg-background flex items-center justify-center p-4"><Card className="w-full max-w-md text-center"><CardHeader><CardTitle>{settings.site_name}</CardTitle></CardHeader><CardContent className="space-y-4"><Gamepad2 className="h-12 w-12 mx-auto text-muted-foreground" /><h1 className="text-2xl font-bold text-foreground">{t("We'll be back soon")}</h1><p className="text-sm text-muted-foreground">{t("The games portal is currently under maintenance. Please check back later.")}</p><Button variant="outline" onClick={() => (window.location.href = "/login")}>{t("Login")}</Button></CardContent></Card></div>
   }
   return (
